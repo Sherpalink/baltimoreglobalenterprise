@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Baltimore Global Enterprise | Global Wholesale & Import</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --gold: #FFD700;
+    --gold2: #FFC200;
+    --gold-dim: #B8960C;
+    --gold-glow: rgba(255,215,0,0.25);
+    --black: #000000;
+    --black2: #080808;
+    --black3: #0d0d0d;
+    --white: #FFFFFF;
+    --grey: #aaaaaa;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 99999;
+    transform: translate(-50%,-50%);
+    transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+    box-shadow: 0 0 18px var(--gold), 0 0 40px var(--gold-glow);
+  }
+  .cursor-ring {
+    width: 38px; height: 38px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 99998;
+    transform: translate(-50%,-50%);
+    transition: transform 0.18s ease, width 0.3s, height 0.3s, opacity 0.3s;
+    opacity: 0.6;
+  }
+
+  /* STARS BACKGROUND */
+  #stars-canvas {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0; pointer-events: none;
+  }
+
+  /* NAVBAR */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: linear-gradient(180deg, rgba(0,0,0,0.95) 0%, transparent 100%);
+    backdrop-filter: blur(4px);
+    border-bottom: 1px solid rgba(255,215,0,0.1);
+  }
+
+  .nav-logo {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.1rem;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    text-shadow: 0 0 20px var(--gold-glow);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--white); }
+
+  .nav-links {
+    display: flex; gap: 36px; list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--grey);
+    text-decoration: none;
+    transition: color 0.3s, text-shadow 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -4px; left: 0; right: 0;
+    height: 1px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--gold); text-shadow: 0 0 12px var(--gold); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  .nav-cta {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--gold);
+    border: none;
+    padding: 10px 22px;
+    cursor: none;
+    text-decoration: none;
+    transition: box-shadow 0.3s, transform 0.2s;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+  .nav-cta:hover {
+    box-shadow: 0 0 28px var(--gold), 0 0 60px var(--gold-glow);
+    transform: translateY(-1px);
+  }
+
+  /* HERO */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 120px 24px 80px;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .hero-grid-overlay {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,215,0,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,215,0,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridPulse 6s ease-in-out infinite;
+  }
+  @keyframes gridPulse {
+    0%,100% { opacity:0.5; }
+    50% { opacity:1; }
+  }
+
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    animation: orbFloat 8s ease-in-out infinite;
+  }
+  .orb1 { width:500px; height:500px; background:rgba(255,215,0,0.08); top:-100px; left:-100px; animation-delay:0s; }
+  .orb2 { width:400px; height:400px; background:rgba(255,180,0,0.06); bottom:-80px; right:-80px; animation-delay:3s; }
+  .orb3 { width:300px; height:300px; background:rgba(255,215,0,0.05); top:40%; left:50%; transform:translate(-50%,-50%); animation-delay:1.5s; }
+  @keyframes orbFloat {
+    0%,100% { transform: translate(0,0) scale(1); }
+    50% { transform: translate(20px,-20px) scale(1.05); }
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(255,215,0,0.3);
+    padding: 8px 20px;
+    margin-bottom: 28px;
+    animation: fadeDown 1s ease both;
+    position: relative; z-index: 2;
+  }
+  .hero-badge::before {
+    content:'';
+    width:6px; height:6px;
+    background:var(--gold);
+    border-radius:50%;
+    box-shadow: 0 0 10px var(--gold);
+    animation: blink 1.5s infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.2;} }
+
+  .hero-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(2.4rem, 7vw, 6rem);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: 0.06em;
+    color: var(--white);
+    text-shadow: 0 0 60px rgba(255,215,0,0.2);
+    animation: fadeUp 1s ease 0.2s both;
+    position: relative; z-index: 2;
+  }
+  .hero-title .gold { color: var(--gold); text-shadow: 0 0 30px var(--gold), 0 0 80px rgba(255,215,0,0.4); }
+
+  .hero-sub {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    font-weight: 300;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin-top: 16px;
+    animation: fadeUp 1s ease 0.4s both;
+    position: relative; z-index: 2;
+  }
+
+  .hero-desc {
+    max-width: 620px;
+    font-size: 1.05rem;
+    font-weight: 400;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.55);
+    margin: 28px auto 0;
+    animation: fadeUp 1s ease 0.6s both;
+    position: relative; z-index: 2;
+  }
+
+  .hero-btns {
+    display: flex; gap: 18px; flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 40px;
+    animation: fadeUp 1s ease 0.8s both;
+    position: relative; z-index: 2;
+  }
+
+  .btn-primary {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--black);
+    background: linear-gradient(135deg, var(--gold2), var(--gold));
+    border: none;
+    padding: 16px 38px;
+    text-decoration: none;
+    cursor: none;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.3s;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+  }
+  .btn-primary::before {
+    content:'';
+    position:absolute; inset:0;
+    background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.3));
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+  }
+  .btn-primary:hover::before { transform: translateX(100%); }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 40px rgba(255,215,0,0.5); }
+
+  .btn-secondary {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: transparent;
+    border: 1px solid rgba(255,215,0,0.4);
+    padding: 15px 38px;
+    text-decoration: none;
+    cursor: none;
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.2s, background 0.3s;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+  }
+  .btn-secondary:hover {
+    border-color: var(--gold);
+    background: rgba(255,215,0,0.07);
+    box-shadow: 0 0 28px rgba(255,215,0,0.2);
+    transform: translateY(-3px);
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    position: relative; z-index: 1;
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 0;
+    border-top: 1px solid rgba(255,215,0,0.12);
+    border-bottom: 1px solid rgba(255,215,0,0.12);
+    background: rgba(255,215,0,0.03);
+    padding: 28px 0;
+    animation: fadeUp 1s ease 1s both;
+  }
+  .stat-item {
+    text-align: center;
+    padding: 12px 48px;
+    border-right: 1px solid rgba(255,215,0,0.1);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--gold);
+    text-shadow: 0 0 20px rgba(255,215,0,0.4);
+    display: block;
+  }
+  .stat-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin-top: 4px;
+    display: block;
+  }
+
+  /* SECTIONS COMMON */
+  section {
+    position: relative; z-index: 1;
+    padding: 100px 48px;
+  }
+  .section-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::before, .section-label::after {
+    content:'';
+    height:1px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+    flex:1; max-width:60px;
+  }
+  .section-label::after { background: linear-gradient(90deg, var(--gold), transparent); }
+  .section-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .section-title .gold { color: var(--gold); }
+  .section-desc {
+    font-size: 1.05rem;
+    font-weight: 400;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.5);
+    max-width: 560px;
+  }
+  .text-center { text-align: center; }
+  .text-center .section-desc { margin: 0 auto; }
+
+  /* ABOUT */
+  #about {
+    background: linear-gradient(180deg, var(--black) 0%, #0a0800 50%, var(--black) 100%);
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    max-width: 1200px; margin: 60px auto 0;
+  }
+  .about-visual {
+    position: relative;
+    height: 420px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-globe {
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,215,0,0.15);
+    position: relative;
+    animation: globeSpin 20s linear infinite;
+    box-shadow: 0 0 60px rgba(255,215,0,0.08), inset 0 0 60px rgba(255,215,0,0.05);
+  }
+  .about-globe::before {
+    content:'';
+    position:absolute; inset:-1px;
+    border-radius:50%;
+    border:1px solid rgba(255,215,0,0.08);
+    transform: rotate(30deg) scaleX(0.4);
+  }
+  .about-globe::after {
+    content:'';
+    position:absolute; inset:20px;
+    border-radius:50%;
+    border:1px solid rgba(255,215,0,0.06);
+  }
+  @keyframes globeSpin { from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+
+  .globe-ring {
+    position:absolute;
+    border-radius:50%;
+    border:1px solid rgba(255,215,0,0.1);
+    animation: ringPulse 3s ease-in-out infinite;
+  }
+  .globe-ring:nth-child(1) { inset:-40px; animation-delay:0s; }
+  .globe-ring:nth-child(2) { inset:-80px; animation-delay:0.5s; border-color:rgba(255,215,0,0.06); }
+  .globe-ring:nth-child(3) { inset:-120px; animation-delay:1s; border-color:rgba(255,215,0,0.03); }
+  @keyframes ringPulse {
+    0%,100%{transform:scale(1); opacity:1;}
+    50%{transform:scale(1.03); opacity:0.6;}
+  }
+
+  .globe-dot {
+    position:absolute;
+    width:8px; height:8px;
+    background:var(--gold);
+    border-radius:50%;
+    box-shadow: 0 0 12px var(--gold);
+  }
+  .globe-dot:nth-child(4) { top:20%; left:10%; }
+  .globe-dot:nth-child(5) { top:60%; right:15%; }
+  .globe-dot:nth-child(6) { bottom:25%; left:30%; }
+
+  .globe-center-text {
+    position:absolute;
+    font-family:'Orbitron', sans-serif;
+    font-size:0.55rem;
+    font-weight:700;
+    letter-spacing:0.2em;
+    color:var(--gold);
+    text-align:center;
+  }
+
+  .about-content { padding-right: 20px; }
+  .about-feature {
+    display: flex; gap: 16px; align-items: flex-start;
+    margin-top: 32px;
+  }
+  .about-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    background: rgba(255,215,0,0.07);
+    border: 1px solid rgba(255,215,0,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+  }
+  .about-feature-text h4 {
+    font-family:'Orbitron', sans-serif;
+    font-size:0.75rem;
+    font-weight:700;
+    letter-spacing:0.1em;
+    color:var(--white);
+    margin-bottom:6px;
+  }
+  .about-feature-text p {
+    font-size:0.9rem;
+    line-height:1.7;
+    color:rgba(255,255,255,0.5);
+  }
+
+  /* SERVICES */
+  #services {
+    background: var(--black2);
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+    max-width: 1200px; margin: 60px auto 0;
+  }
+  .service-card {
+    background: rgba(255,215,0,0.02);
+    border: 1px solid rgba(255,215,0,0.08);
+    padding: 40px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s, border-color 0.4s, transform 0.3s;
+    cursor: none;
+  }
+  .service-card::before {
+    content:'';
+    position:absolute; top:0; left:0; right:0;
+    height:2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    transform:scaleX(0);
+    transition:transform 0.4s ease;
+  }
+  .service-card:hover { background:rgba(255,215,0,0.05); border-color:rgba(255,215,0,0.25); transform:translateY(-4px); }
+  .service-card:hover::before { transform:scaleX(1); }
+
+  .service-num {
+    font-family:'Orbitron', sans-serif;
+    font-size:0.55rem;
+    font-weight:700;
+    letter-spacing:0.3em;
+    color:rgba(255,215,0,0.3);
+    margin-bottom:18px;
+  }
+  .service-icon { font-size:2rem; margin-bottom:16px; display:block; }
+  .service-title {
+    font-family:'Orbitron', sans-serif;
+    font-size:0.85rem;
+    font-weight:700;
+    letter-spacing:0.1em;
+    color:var(--white);
+    margin-bottom:12px;
+    line-height:1.4;
+  }
+  .service-desc {
+    font-size:0.9rem;
+    line-height:1.7;
+    color:rgba(255,255,255,0.45);
+  }
+  .service-tag {
+    display:inline-block;
+    margin-top:16px;
+    font-family:'Orbitron', sans-serif;
+    font-size:0.5rem;
+    font-weight:700;
+    letter-spacing:0.2em;
+    color:var(--gold);
+    border:1px solid rgba(255,215,0,0.2);
+    padding:4px 10px;
+  }
+
+  /* PRODUCTS BANNER */
+  #products {
+    background: linear-gradient(180deg, var(--black2) 0%, #060400 100%);
+    overflow: hidden;
+  }
+  .ticker-wrapper {
+    overflow:hidden;
+    margin: 40px 0;
+    padding: 20px 0;
+    border-top:1px solid rgba(255,215,0,0.1);
+    border-bottom:1px solid rgba(255,215,0,0.1);
+    background:rgba(255,215,0,0.02);
+  }
+  .ticker-track {
+    display:flex; gap:0;
+    animation: ticker 30s linear infinite;
+    width: max-content;
+  }
+  .ticker-track:hover { animation-play-state: paused; }
+  @keyframes ticker { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+  .ticker-item {
+    display:flex; align-items:center; gap:10px;
+    padding:0 32px;
+    font-family:'Orbitron', sans-serif;
+    font-size:0.65rem;
+    font-weight:700;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    color:rgba(255,255,255,0.5);
+    white-space:nowrap;
+    border-right:1px solid rgba(255,215,0,0.1);
+    transition:color 0.3s;
+  }
+  .ticker-item .dot { width:4px; height:4px; background:var(--gold); border-radius:50%; flex-shrink:0; }
+
+  .products-categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    max-width: 1200px; margin: 50px auto 0;
+  }
+  .cat-card {
+    background: rgba(255,255,255,0.02);
+    border:1px solid rgba(255,215,0,0.07);
+    padding:28px 20px;
+    text-align:center;
+    position:relative; overflow:hidden;
+    transition: all 0.3s;
+    cursor:none;
+  }
+  .cat-card::after {
+    content:'';
+    position:absolute; bottom:0; left:0; right:0; height:2px;
+    background:var(--gold);
+    transform:scaleX(0); transform-origin:left;
+    transition:transform 0.3s ease;
+  }
+  .cat-card:hover { background:rgba(255,215,0,0.04); border-color:rgba(255,215,0,0.2); }
+  .cat-card:hover::after { transform:scaleX(1); }
+  .cat-icon { font-size:2rem; display:block; margin-bottom:12px; }
+  .cat-name {
+    font-family:'Orbitron', sans-serif;
+    font-size:0.65rem;
+    font-weight:700;
+    letter-spacing:0.12em;
+    color:var(--white);
+    text-transform:uppercase;
+  }
+  .cat-count {
+    font-size:0.8rem;
+    color:var(--gold);
+    margin-top:6px;
+    font-weight:600;
+  }
+
+  /* CONTAINER IMPORT SECTION */
+  .import-banner {
+    max-width:1200px; margin:60px auto 0;
+    background: linear-gradient(135deg, rgba(255,215,0,0.06) 0%, rgba(0,0,0,0) 60%);
+    border:1px solid rgba(255,215,0,0.15);
+    padding:48px;
+    display:grid; grid-template-columns:1fr auto; gap:40px; align-items:center;
+    position:relative; overflow:hidden;
+  }
+  .import-banner::before {
+    content:'⬡';
+    position:absolute; right:180px; top:50%; transform:translateY(-50%);
+    font-size:12rem; color:rgba(255,215,0,0.03); pointer-events:none;
+  }
+  .import-banner h3 {
+    font-family:'Cinzel Decorative', serif;
+    font-size:1.6rem;
+    margin-bottom:12px;
+  }
+  .import-banner p { font-size:1rem; line-height:1.7; color:rgba(255,255,255,0.5); max-width:500px; }
+
+  /* GALLERY */
+  #gallery {
+    background: var(--black);
+  }
+  .gallery-mosaic {
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    grid-template-rows:repeat(2, 200px);
+    gap:4px;
+    max-width:1200px; margin:60px auto 0;
+  }
+  .gallery-item {
+    background:rgba(255,215,0,0.05);
+    border:1px solid rgba(255,215,0,0.08);
+    display:flex; align-items:center; justify-content:center;
+    flex-direction:column; gap:8px;
+    font-family:'Orbitron', sans-serif;
+    font-size:0.6rem; letter-spacing:0.2em;
+    text-transform:uppercase; color:rgba(255,215,0,0.4);
+    position:relative; overflow:hidden; cursor:none;
+    transition:all 0.4s;
+  }
+  .gallery-item span { font-size:2.5rem; }
+  .gallery-item:nth-child(1) { grid-column:span 2; grid-row:span 2; font-size:0.8rem; }
+  .gallery-item:nth-child(1) span { font-size:4rem; }
+  .gallery-item::before {
+    content:'';
+    position:absolute; inset:0;
+    background:linear-gradient(135deg, rgba(255,215,0,0.08), transparent);
+    opacity:0; transition:opacity 0.4s;
+  }
+  .gallery-item:hover::before { opacity:1; }
+  .gallery-item:hover { border-color:rgba(255,215,0,0.3); color:var(--gold); }
+  .gallery-item:hover span { filter:drop-shadow(0 0 12px var(--gold)); }
+
+  .gallery-label {
+    font-size:0.55rem; color:rgba(255,255,255,0.3); letter-spacing:0.2em;
+  }
+
+  /* TESTIMONIALS */
+  #testimonials {
+    background:linear-gradient(180deg, var(--black) 0%, #080600 100%);
+  }
+  .testimonials-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
+    gap:20px;
+    max-width:1200px; margin:60px auto 0;
+  }
+  .testi-card {
+    background:rgba(255,215,0,0.02);
+    border:1px solid rgba(255,215,0,0.08);
+    padding:32px;
+    position:relative; overflow:hidden;
+    transition:all 0.3s; cursor:none;
+  }
+  .testi-card::before {
+    content:'"';
+    position:absolute; top:-10px; left:20px;
+    font-size:8rem; color:rgba(255,215,0,0.05);
+    font-family:'Cinzel Decorative', serif;
+    line-height:1;
+    pointer-events:none;
+  }
+  .testi-card:hover { background:rgba(255,215,0,0.04); border-color:rgba(255,215,0,0.2); transform:translateY(-4px); }
+  .testi-stars { color:var(--gold); font-size:0.85rem; margin-bottom:16px; letter-spacing:3px; }
+  .testi-text {
+    font-size:0.95rem; line-height:1.75;
+    color:rgba(255,255,255,0.6); margin-bottom:24px;
+    font-style:italic;
+  }
+  .testi-divider { height:1px; background:rgba(255,215,0,0.1); margin-bottom:18px; }
+  .testi-author {
+    display:flex; align-items:center; gap:14px;
+  }
+  .testi-avatar {
+    width:42px; height:42px;
+    background:linear-gradient(135deg, var(--gold2), var(--gold-dim));
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Orbitron', sans-serif;
+    font-size:0.75rem; font-weight:900;
+    color:var(--black);
+    flex-shrink:0;
+  }
+  .testi-name {
+    font-family:'Orbitron', sans-serif;
+    font-size:0.65rem; font-weight:700;
+    letter-spacing:0.1em; color:var(--white);
+  }
+  .testi-role { font-size:0.8rem; color:rgba(255,215,0,0.5); margin-top:3px; }
+
+  /* CONTACT */
+  #contact {
+    background:var(--black2);
+  }
+  .contact-wrapper {
+    display:grid; grid-template-columns:1fr 1fr; gap:80px;
+    max-width:1200px; margin:60px auto 0; align-items:start;
+  }
+  .contact-info { display:flex; flex-direction:column; gap:24px; }
+  .contact-card {
+    display:flex; align-items:flex-start; gap:16px;
+    padding:24px; background:rgba(255,215,0,0.02);
+    border:1px solid rgba(255,215,0,0.08);
+    transition:all 0.3s;
+    text-decoration:none;
+  }
+  .contact-card:hover { background:rgba(255,215,0,0.05); border-color:rgba(255,215,0,0.25); }
+  .contact-card-icon {
+    width:48px; height:48px; flex-shrink:0;
+    background:rgba(255,215,0,0.08);
+    border:1px solid rgba(255,215,0,0.2);
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.3rem;
+    clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%);
+  }
+  .contact-card-label {
+    font-family:'Orbitron', sans-serif;
+    font-size:0.55rem; font-weight:700;
+    letter-spacing:0.25em; color:var(--gold);
+    text-transform:uppercase; margin-bottom:6px;
+  }
+  .contact-card-value { font-size:1rem; color:var(--white); font-weight:500; }
+
+  .contact-form { display:flex; flex-direction:column; gap:16px; }
+  .form-group { display:flex; flex-direction:column; gap:8px; }
+  .form-label {
+    font-family:'Orbitron', sans-serif;
+    font-size:0.55rem; font-weight:700;
+    letter-spacing:0.25em; text-transform:uppercase;
+    color:rgba(255,215,0,0.6);
+  }
+  .form-input, .form-select, .form-textarea {
+    background:rgba(255,255,255,0.03);
+    border:1px solid rgba(255,215,0,0.15);
+    color:var(--white);
+    font-family:'Rajdhani', sans-serif;
+    font-size:0.95rem;
+    padding:14px 18px;
+    outline:none;
+    transition:border-color 0.3s, box-shadow 0.3s;
+    width:100%;
+    appearance:none;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color:var(--gold);
+    box-shadow:0 0 18px rgba(255,215,0,0.1);
+  }
+  .form-input::placeholder, .form-textarea::placeholder { color:rgba(255,255,255,0.2); }
+  .form-select option { background:#0d0d0d; }
+  .form-textarea { resize:vertical; min-height:120px; }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .form-submit {
+    font-family:'Orbitron', sans-serif;
+    font-size:0.65rem; font-weight:700;
+    letter-spacing:0.2em; text-transform:uppercase;
+    color:var(--black);
+    background:linear-gradient(135deg, var(--gold2), var(--gold));
+    border:none; padding:18px; cursor:none;
+    transition:all 0.3s;
+    clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);
+    position:relative; overflow:hidden;
+  }
+  .form-submit:hover { box-shadow:0 0 40px rgba(255,215,0,0.4); transform:translateY(-2px); }
+
+  /* FOOTER */
+  footer {
+    position:relative; z-index:1;
+    background:var(--black);
+    border-top:1px solid rgba(255,215,0,0.1);
+    padding:60px 48px 32px;
+  }
+  .footer-top {
+    display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:48px;
+    max-width:1200px; margin:0 auto 48px;
+  }
+  .footer-brand-name {
+    font-family:'Cinzel Decorative', serif;
+    font-size:1rem; font-weight:900;
+    color:var(--gold); margin-bottom:12px;
+    text-shadow:0 0 20px rgba(255,215,0,0.3);
+  }
+  .footer-brand-desc { font-size:0.9rem; line-height:1.7; color:rgba(255,255,255,0.35); }
+  .footer-col-title {
+    font-family:'Orbitron', sans-serif;
+    font-size:0.6rem; font-weight:700;
+    letter-spacing:0.25em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:20px;
+  }
+  .footer-links { list-style:none; display:flex; flex-direction:column; gap:10px; }
+  .footer-links a {
+    font-size:0.9rem; color:rgba(255,255,255,0.4);
+    text-decoration:none; transition:color 0.3s;
+    letter-spacing:0.05em;
+  }
+  .footer-links a:hover { color:var(--gold); }
+  .footer-bottom {
+    max-width:1200px; margin:0 auto;
+    display:flex; justify-content:space-between; align-items:center;
+    padding-top:24px; border-top:1px solid rgba(255,215,0,0.06);
+    flex-wrap:wrap; gap:16px;
+  }
+  .footer-copy {
+    font-family:'Orbitron', sans-serif;
+    font-size:0.55rem; letter-spacing:0.2em;
+    color:rgba(255,255,255,0.2);
+  }
+  .footer-socials { display:flex; gap:16px; }
+  .social-btn {
+    width:36px; height:36px;
+    background:rgba(255,215,0,0.06);
+    border:1px solid rgba(255,215,0,0.15);
+    display:flex; align-items:center; justify-content:center;
+    font-size:0.9rem; color:var(--gold);
+    text-decoration:none; transition:all 0.3s;
+    clip-path:polygon(4px 0%,100% 0%,calc(100% - 4px) 100%,0% 100%);
+    cursor:none;
+  }
+  .social-btn:hover { background:rgba(255,215,0,0.15); box-shadow:0 0 16px rgba(255,215,0,0.2); }
+
+  /* WHATSAPP FLOAT */
+  .wa-float {
+    position:fixed; bottom:32px; right:32px; z-index:5000;
+    width:56px; height:56px;
+    background:linear-gradient(135deg, #25D366, #128C7E);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.6rem;
+    box-shadow:0 4px 24px rgba(37,211,102,0.4);
+    text-decoration:none; cursor:none;
+    animation:waBounce 2s ease-in-out infinite;
+  }
+  @keyframes waBounce {
+    0%,100%{transform:translateY(0) scale(1);}
+    50%{transform:translateY(-6px) scale(1.05);}
+  }
+  .wa-float:hover { box-shadow:0 6px 32px rgba(37,211,102,0.6); }
+
+  /* SCROLL INDICATOR */
+  .scroll-indicator {
+    position:absolute; bottom:40px; left:50%; transform:translateX(-50%);
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    animation:fadeUp 1s ease 1.2s both; z-index:2;
+  }
+  .scroll-indicator span {
+    font-family:'Orbitron', sans-serif;
+    font-size:0.5rem; letter-spacing:0.3em;
+    color:rgba(255,215,0,0.4);
+  }
+  .scroll-line {
+    width:1px; height:50px;
+    background:linear-gradient(180deg, transparent, var(--gold), transparent);
+    animation:scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0%{transform:scaleY(0) translateY(-100%); opacity:0;}
+    50%{transform:scaleY(1) translateY(0); opacity:1;}
+    100%{transform:scaleY(0) translateY(100%); opacity:0;}
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from{opacity:0; transform:translateY(24px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  @keyframes fadeDown {
+    from{opacity:0; transform:translateY(-16px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  .reveal {
+    opacity:0; transform:translateY(30px);
+    transition:opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+
+  /* MOBILE */
+  @media(max-width:768px){
+    nav { padding:16px 20px; }
+    .nav-links { display:none; }
+    section { padding:70px 20px; }
+    .about-grid { grid-template-columns:1fr; gap:40px; }
+    .about-visual { height:300px; }
+    .contact-wrapper { grid-template-columns:1fr; gap:40px; }
+    .footer-top { grid-template-columns:1fr 1fr; gap:32px; }
+    .gallery-mosaic { grid-template-columns:1fr 1fr; grid-template-rows:auto; }
+    .gallery-item:nth-child(1) { grid-column:span 2; grid-row:span 1; }
+    .import-banner { grid-template-columns:1fr; }
+    .stats-bar .stat-item { padding:12px 24px; }
+    .form-row { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Stars Canvas -->
+<canvas id="stars-canvas"></canvas>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/14439910964" target="_blank" class="wa-float" title="Chat on WhatsApp">💬</a>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#hero" class="nav-logo">BGE<span> ✦</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#testimonials">Clients</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get a Quote</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid-overlay"></div>
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="hero-orb orb3"></div>
+
+  <div class="hero-badge">⬡ Global Wholesale &amp; Import Operations</div>
+
+  <h1 class="hero-title">
+    Baltimore<br/><span class="gold">Global</span><br/>Enterprise
+  </h1>
+  <p class="hero-sub">From Every Corner of the World — To Your Store</p>
+  <p class="hero-desc">
+    America's premier wholesale &amp; global import powerhouse. Container loads from China, Asia &amp; beyond — delivered to gas stations, liquor stores, smoke shops, convenience stores &amp; retailers nationwide.
+  </p>
+  <div class="hero-btns">
+    <a href="#contact" class="btn-primary">Request a Quote</a>
+    <a href="#products" class="btn-secondary">Browse Products</a>
+  </div>
+
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <span class="stat-num" data-target="500">0</span>
+    <span class="stat-label">Products Available</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num" data-target="15">0</span>
+    <span class="stat-label">Countries Sourced</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num" data-target="200">0</span>
+    <span class="stat-label">Retail Partners</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num" data-target="99">0</span>
+    <span class="stat-label">% Client Satisfaction</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div class="section-label">Who We Are</div>
+    <h2 class="section-title"><span class="gold">Built Different.</span><br/>Sourced Global.</h2>
+    <p class="section-desc">Baltimore Global Enterprise is a one-stop wholesale and global import force — connecting American retailers to the world's best merchandise at unbeatable prices.</p>
+  </div>
+  <div class="about-grid reveal">
+    <div class="about-visual">
+      <div class="globe-ring"></div>
+      <div class="globe-ring"></div>
+      <div class="globe-ring"></div>
+      <div class="about-globe">
+        <div class="globe-dot"></div>
+        <div class="globe-dot"></div>
+        <div class="globe-dot"></div>
+      </div>
+      <div class="globe-center-text" style="position:absolute; z-index:10;">
+        BGE<br/>🌐
+      </div>
+    </div>
+    <div class="about-content">
+      <div class="about-feature">
+        <div class="about-icon">🌏</div>
+        <div class="about-feature-text">
+          <h4>Global Sourcing Network</h4>
+          <p>Direct supplier relationships in China, Southeast Asia, and beyond. We cut out the middleman so your margins stay healthy.</p>
+        </div>
+      </div>
+      <div class="about-feature">
+        <div class="about-icon">📦</div>
+        <div class="about-feature-text">
+          <h4>Container Import Ready</h4>
+          <p>Full and partial container loads from overseas. We handle logistics, customs, and last-mile delivery so you don't have to.</p>
+        </div>
+      </div>
+      <div class="about-feature">
+        <div class="about-icon">🏪</div>
+        <div class="about-feature-text">
+          <h4>Retail-Focused Supply</h4>
+          <p>Specialists in supplying gas stations, liquor stores, smoke shops, convenience stores, and 7-Elevens with the exact merchandise that moves.</p>
+        </div>
+      </div>
+      <div class="about-feature">
+        <div class="about-icon">🏷️</div>
+        <div class="about-feature-text">
+          <h4>Custom Label Solutions</h4>
+          <p>Want your own brand on product? We offer full custom labeling and white-label services for businesses ready to scale.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div style="max-width:1200px; margin:0 auto; text-align:center;">
+    <div class="section-label" style="justify-content:center;">What We Do</div>
+    <h2 class="section-title">World-Class <span class="gold">Services</span></h2>
+    <p class="section-desc" style="margin:0 auto;">End-to-end sourcing, importing, and distribution solutions tailored for retailers of all sizes.</p>
+  </div>
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <span class="service-icon">🚢</span>
+      <div class="service-title">Container Import Services</div>
+      <p class="service-desc">Full FCL and LCL container loads from China, Southeast Asia and beyond. We manage procurement, shipping, customs clearance, and delivery direct to your door.</p>
+      <span class="service-tag">International Logistics</span>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <span class="service-icon">🏬</span>
+      <div class="service-title">Wholesale General Merchandise</div>
+      <p class="service-desc">Thousands of SKUs ready to ship — tobacco, beverages, health products, snacks, electronics accessories, auto care, vape, toys, and more. Everything your store needs.</p>
+      <span class="service-tag">Bulk Orders Welcome</span>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <span class="service-icon">🚛</span>
+      <div class="service-title">Brand Distribution Services</div>
+      <p class="service-desc">We distribute your brand's products to a growing network of retail partners across the East Coast and beyond. Scale your brand without the logistics headache.</p>
+      <span class="service-tag">East Coast Network</span>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <span class="service-icon">🏷️</span>
+      <div class="service-title">Custom Label & White Label</div>
+      <p class="service-desc">Launch your own product line with our custom label program. We source, manufacture, and brand products to your exact specifications — minimum order quantities available.</p>
+      <span class="service-tag">Private Label Program</span>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <span class="service-icon">🔁</span>
+      <div class="service-title">Recurring Wholesale Supply</div>
+      <p class="service-desc">Set up recurring orders and never run out of stock again. Our supply chain specialists manage inventory cycles so your shelves stay full and your customers stay happy.</p>
+      <span class="service-tag">Auto-Replenishment</span>
+    </div>
+    <div class="service-card">
+      <div class="service-num">06</div>
+      <span class="service-icon">🤝</span>
+      <div class="service-title">Retail Partnership Program</div>
+      <p class="service-desc">Exclusive pricing tiers for consistent buyers. The more you buy, the better your rates. Join our network of 200+ retail partners and unlock VIP wholesale pricing.</p>
+      <span class="service-tag">Volume Discounts</span>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div style="max-width:1200px; margin:0 auto; text-align:center;">
+    <div class="section-label" style="justify-content:center;">Inventory</div>
+    <h2 class="section-title">Everything Your <span class="gold">Store Needs</span></h2>
+    <p class="section-desc" style="margin:0 auto;">From tobacco to trending collectibles — if it sells in retail, we have it in stock and ready to ship.</p>
+  </div>
+
+  <!-- Ticker -->
+  <div class="ticker-wrapper reveal">
+    <div class="ticker-track" id="ticker">
+      <div class="ticker-item"><span class="dot"></span>Backwoods</div>
+      <div class="ticker-item"><span class="dot"></span>Black & Mild</div>
+      <div class="ticker-item"><span class="dot"></span>Swisher Sweets</div>
+      <div class="ticker-item"><span class="dot"></span>Game Cigars</div>
+      <div class="ticker-item"><span class="dot"></span>RAW Papers</div>
+      <div class="ticker-item"><span class="dot"></span>Bambu</div>
+      <div class="ticker-item"><span class="dot"></span>Red Bull</div>
+      <div class="ticker-item"><span class="dot"></span>Monster Energy</div>
+      <div class="ticker-item"><span class="dot"></span>Royal Honey</div>
+      <div class="ticker-item"><span class="dot"></span>Black Bull</div>
+      <div class="ticker-item"><span class="dot"></span>Vapes & Disposables</div>
+      <div class="ticker-item"><span class="dot"></span>Lighters</div>
+      <div class="ticker-item"><span class="dot"></span>Labubu Dolls</div>
+      <div class="ticker-item"><span class="dot"></span>Motor Oil</div>
+      <div class="ticker-item"><span class="dot"></span>Car Fresheners</div>
+      <div class="ticker-item"><span class="dot"></span>Phone Chargers</div>
+      <div class="ticker-item"><span class="dot"></span>Sodas & Juices</div>
+      <div class="ticker-item"><span class="dot"></span>OTC Medicine</div>
+      <div class="ticker-item"><span class="dot"></span>General Merchandise</div>
+      <!-- Duplicate for seamless loop -->
+      <div class="ticker-item"><span class="dot"></span>Backwoods</div>
+      <div class="ticker-item"><span class="dot"></span>Black & Mild</div>
+      <div class="ticker-item"><span class="dot"></span>Swisher Sweets</div>
+      <div class="ticker-item"><span class="dot"></span>Game Cigars</div>
+      <div class="ticker-item"><span class="dot"></span>RAW Papers</div>
+      <div class="ticker-item"><span class="dot"></span>Bambu</div>
+      <div class="ticker-item"><span class="dot"></span>Red Bull</div>
+      <div class="ticker-item"><span class="dot"></span>Monster Energy</div>
+      <div class="ticker-item"><span class="dot"></span>Royal Honey</div>
+      <div class="ticker-item"><span class="dot"></span>Black Bull</div>
+      <div class="ticker-item"><span class="dot"></span>Vapes & Disposables</div>
+      <div class="ticker-item"><span class="dot"></span>Lighters</div>
+      <div class="ticker-item"><span class="dot"></span>Labubu Dolls</div>
+      <div class="ticker-item"><span class="dot"></span>Motor Oil</div>
+      <div class="ticker-item"><span class="dot"></span>Car Fresheners</div>
+      <div class="ticker-item"><span class="dot"></span>Phone Chargers</div>
+      <div class="ticker-item"><span class="dot"></span>Sodas & Juices</div>
+      <div class="ticker-item"><span class="dot"></span>OTC Medicine</div>
+      <div class="ticker-item"><span class="dot"></span>General Merchandise</div>
+    </div>
+  </div>
+
+  <div class="products-categories reveal">
+    <div class="cat-card"><span class="cat-icon">🚬</span><div class="cat-name">Tobacco & Wraps</div><div class="cat-count">Backwoods · B&M · Swisher · RAW</div></div>
+    <div class="cat-card"><span class="cat-icon">💨</span><div class="cat-name">Vapes & Disposables</div><div class="cat-count">All major brands in stock</div></div>
+    <div class="cat-card"><span class="cat-icon">⚡</span><div class="cat-name">Energy Drinks</div><div class="cat-count">Red Bull · Monster & More</div></div>
+    <div class="cat-card"><span class="cat-icon">🍬</span><div class="cat-name">Candy & Snacks</div><div class="cat-count">Bulk retail-ready packages</div></div>
+    <div class="cat-card"><span class="cat-icon">🔥</span><div class="cat-name">Lighters & Accessories</div><div class="cat-count">Wholesale pricing available</div></div>
+    <div class="cat-card"><span class="cat-icon">🍯</span><div class="cat-name">Wellness & Honey</div><div class="cat-count">Royal Honey · Black Bull & More</div></div>
+    <div class="cat-card"><span class="cat-icon">🚗</span><div class="cat-name">Auto & Car Care</div><div class="cat-count">Motor Oil · Fresheners & More</div></div>
+    <div class="cat-card"><span class="cat-icon">🔌</span><div class="cat-name">Electronics & Accessories</div><div class="cat-count">Chargers · Cables & More</div></div>
+    <div class="cat-card"><span class="cat-icon">🧸</span><div class="cat-name">Toys & Collectibles</div><div class="cat-count">Labubu Dolls & Trending Items</div></div>
+    <div class="cat-card"><span class="cat-icon">💊</span><div class="cat-name">OTC Medicine</div><div class="cat-count">Pharmacy staples in bulk</div></div>
+    <div class="cat-card"><span class="cat-icon">🥤</span><div class="cat-name">Beverages</div><div class="cat-count">Sodas · Juices · Water</div></div>
+    <div class="cat-card"><span class="cat-icon">📦</span><div class="cat-name">General Merchandise</div><div class="cat-count">500+ SKUs & always growing</div></div>
+  </div>
+
+  <div class="import-banner reveal">
+    <div>
+      <div class="section-label">Direct From Source</div>
+      <h3 class="section-title"><span class="gold">Container Loads</span><br/>On Demand</h3>
+      <p>Need a container? We handle sourcing, freight forwarding, customs brokerage, and inland delivery. Full FCL or shared LCL loads available. Minimum quantities negotiable. Call us today and get a shipping quote within 24 hours.</p>
+    </div>
+    <a href="#contact" class="btn-primary" style="white-space:nowrap; align-self:center;">Request Container Quote</a>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div style="max-width:1200px; margin:0 auto; text-align:center;">
+    <div class="section-label" style="justify-content:center;">Our Reach</div>
+    <h2 class="section-title">We Supply <span class="gold">Every Format</span></h2>
+    <p class="section-desc" style="margin:0 auto;">From corner stores to regional chains — BGE powers retail shelves across the East Coast and beyond.</p>
+  </div>
+  <div class="gallery-mosaic reveal">
+    <div class="gallery-item">
+      <span>🏪</span>
+      <div class="gallery-label">Convenience Stores</div>
+    </div>
+    <div class="gallery-item">
+      <span>⛽</span>
+      <div class="gallery-label">Gas Stations</div>
+    </div>
+    <div class="gallery-item">
+      <span>🥃</span>
+      <div class="gallery-label">Liquor Stores</div>
+    </div>
+    <div class="gallery-item">
+      <span>💨</span>
+      <div class="gallery-label">Smoke & Vape Shops</div>
+    </div>
+    <div class="gallery-item">
+      <span>🏬</span>
+      <div class="gallery-label">7-Eleven & C-Store Chains</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div style="max-width:1200px; margin:0 auto; text-align:center;">
+    <div class="section-label" style="justify-content:center;">Client Reviews</div>
+    <h2 class="section-title">Trusted by <span class="gold">Retailers Nationwide</span></h2>
+  </div>
+  <div class="testimonials-grid reveal">
+
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">BGE is the most reliable wholesale supplier I've ever worked with. They always have everything I need — tobacco, vapes, beverages — and the pricing keeps me competitive. My go-to every single time.</p>
+      <div class="testi-divider"></div>
+      <div class="testi-author">
+        <div class="testi-avatar">FH</div>
+        <div>
+          <div class="testi-name">Faruq Hossain</div>
+          <div class="testi-role">Tobacco Store Owner · Glen Burnie, MD</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">I run a vape shop and BGE keeps my shelves stocked with every brand my customers ask for. Fast shipping, real wholesale prices, and the team actually knows their products. Couldn't run my shop without them.</p>
+      <div class="testi-divider"></div>
+      <div class="testi-author">
+        <div class="testi-avatar">NU</div>
+        <div>
+          <div class="testi-name">Nadeen Uddin</div>
+          <div class="testi-role">Vape Shop Owner · Shrewsbury, PA</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">As a wholesaler myself, I'm very selective about my suppliers. BGE's import program is next level — full containers, great pricing, and they handle all the customs paperwork. Highly recommend for bulk buyers.</p>
+      <div class="testi-divider"></div>
+      <div class="testi-author">
+        <div class="testi-avatar">UB</div>
+        <div>
+          <div class="testi-name">Uday Bharta</div>
+          <div class="testi-role">Wholesale Owner · White Marsh, MD</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">Baltimore Global has been instrumental in growing my distribution business. Their custom label program helped me launch my own brand. Professional, fast, and incredibly well-connected globally.</p>
+      <div class="testi-divider"></div>
+      <div class="testi-author">
+        <div class="testi-avatar">DC</div>
+        <div>
+          <div class="testi-name">Darina Chutiya</div>
+          <div class="testi-role">Wholesale Owner & Distributor · Waterbury, CT</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">We stock two liquor stores in Richmond and BGE handles most of our general merchandise supply. The variety is unmatched — lighters, honey products, OTC meds, energy drinks. One vendor for it all.</p>
+      <div class="testi-divider"></div>
+      <div class="testi-author">
+        <div class="testi-avatar">MR</div>
+        <div>
+          <div class="testi-name">Marcus Reynolds</div>
+          <div class="testi-role">Liquor Store Owner · Richmond, VA</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">Our gas station in Dover needed a wholesale supplier who could deliver fast and on budget. BGE showed up and hasn't let us down since. The tobacco and vape section alone pays for itself every week.</p>
+      <div class="testi-divider"></div>
+      <div class="testi-author">
+        <div class="testi-avatar">TK</div>
+        <div>
+          <div class="testi-name">Tariq Khan</div>
+          <div class="testi-role">Gas Station Owner · Dover, DE</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">I was spending too much going to multiple vendors. BGE consolidated everything — snacks, tobacco, drinks, accessories — into one weekly order. Saved me time and money from day one.</p>
+      <div class="testi-divider"></div>
+      <div class="testi-author">
+        <div class="testi-avatar">JL</div>
+        <div>
+          <div class="testi-name">James Liao</div>
+          <div class="testi-role">Convenience Store Owner · Baltimore, MD</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">The container import service from BGE is a game changer for our operation. They sourced exactly what we needed from overseas and delivered at a price point that doubled our margins on those products.</p>
+      <div class="testi-divider"></div>
+      <div class="testi-author">
+        <div class="testi-avatar">PR</div>
+        <div>
+          <div class="testi-name">Patricia Rodriguez</div>
+          <div class="testi-role">Retail Distributor · Philadelphia, PA</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div style="max-width:1200px; margin:0 auto; text-align:center;">
+    <div class="section-label" style="justify-content:center;">Get In Touch</div>
+    <h2 class="section-title">Let's Do <span class="gold">Business</span></h2>
+    <p class="section-desc" style="margin:0 auto;">Ready to stock your store or import a container? Reach out and our team will respond within hours.</p>
+  </div>
+  <div class="contact-wrapper reveal">
+    <div class="contact-info">
+      <a href="https://wa.me/14439910964" target="_blank" class="contact-card">
+        <div class="contact-card-icon">💬</div>
+        <div>
+          <div class="contact-card-label">WhatsApp (Preferred)</div>
+          <div class="contact-card-value">+1 (443) 991-0964</div>
+        </div>
+      </a>
+      <a href="tel:+14439910964" class="contact-card">
+        <div class="contact-card-icon">📞</div>
+        <div>
+          <div class="contact-card-label">Phone</div>
+          <div class="contact-card-value">+1 (443) 991-0964</div>
+        </div>
+      </a>
+      <a href="mailto:baltimoreglobalent@gmail.com" class="contact-card">
+        <div class="contact-card-icon">✉️</div>
+        <div>
+          <div class="contact-card-label">Email</div>
+          <div class="contact-card-value">baltimoreglobalent@gmail.com</div>
+        </div>
+      </a>
+      <div class="contact-card" style="cursor:default;">
+        <div class="contact-card-icon">📍</div>
+        <div>
+          <div class="contact-card-label">Base of Operations</div>
+          <div class="contact-card-value">Baltimore, Maryland — Serving the East Coast & Beyond</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Your Name</label>
+          <input type="text" class="form-input" placeholder="John Smith"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Business Name</label>
+          <input type="text" class="form-input" placeholder="Smith Liquors LLC"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" class="form-input" placeholder="you@yourbusiness.com"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone / WhatsApp</label>
+        <input type="tel" class="form-input" placeholder="+1 (000) 000-0000"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">I'm Interested In</label>
+        <select class="form-select">
+          <option value="">— Select a Service —</option>
+          <option>Wholesale General Merchandise Order</option>
+          <option>Container Import Services</option>
+          <option>Custom / White Label Products</option>
+          <option>Brand Distribution Services</option>
+          <option>Retail Partnership Program</option>
+          <option>Other Inquiry</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Message</label>
+        <textarea class="form-textarea" placeholder="Tell us what you need — products, quantities, timeline, and any other details..."></textarea>
+      </div>
+      <button class="form-submit" onclick="handleSubmit()">Send Inquiry ➤</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-name">Baltimore Global Enterprise</div>
+      <p class="footer-brand-desc">Your premier global wholesale and import partner. Supplying America's retailers with the world's best merchandise — one container at a time.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <ul class="footer-links">
+        <li><a href="#services">Container Imports</a></li>
+        <li><a href="#services">Wholesale Supply</a></li>
+        <li><a href="#services">Custom Labels</a></li>
+        <li><a href="#services">Distribution</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Products</div>
+      <ul class="footer-links">
+        <li><a href="#products">Tobacco & Wraps</a></li>
+        <li><a href="#products">Vapes</a></li>
+        <li><a href="#products">Energy Drinks</a></li>
+        <li><a href="#products">General Merch</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <ul class="footer-links">
+        <li><a href="https://wa.me/14439910964">WhatsApp Us</a></li>
+        <li><a href="tel:+14439910964">+1 (443) 991-0964</a></li>
+        <li><a href="mailto:baltimoreglobalent@gmail.com">Email Us</a></li>
+        <li><a href="#contact">Get a Quote</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Baltimore Global Enterprise · All Rights Reserved · Baltimore, MD</div>
+    <div class="footer-socials">
+      <a href="https://wa.me/14439910964" target="_blank" class="social-btn">💬</a>
+      <a href="mailto:baltimoreglobalent@gmail.com" class="social-btn">✉️</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// CURSOR
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0, my=0, rx=0, ry=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; cursor.style.left=mx+'px'; cursor.style.top=my+'px'; });
+function animRing(){ rx+=(mx-rx)*0.14; ry+=(my-ry)*0.14; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(animRing); }
+animRing();
+
+// STARS
+const canvas = document.getElementById('stars-canvas');
+const ctx = canvas.getContext('2d');
+let stars=[];
+function resizeCanvas(){ canvas.width=window.innerWidth; canvas.height=window.innerHeight; }
+function createStars(){
+  stars=[];
+  for(let i=0;i<180;i++){
+    stars.push({
+      x:Math.random()*canvas.width, y:Math.random()*canvas.height,
+      r:Math.random()*1.2+0.2,
+      op:Math.random()*0.6+0.1,
+      speed:Math.random()*0.3+0.05,
+      twinkle:Math.random()*Math.PI*2
+    });
+  }
+}
+function drawStars(t){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  stars.forEach(s=>{
+    s.twinkle+=0.02;
+    const opacity = s.op*(0.5+0.5*Math.sin(s.twinkle));
+    ctx.beginPath();
+    ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(255,215,0,${opacity})`;
+    ctx.fill();
+    s.y-=s.speed;
+    if(s.y<-2) s.y=canvas.height+2;
+  });
+  requestAnimationFrame(drawStars);
+}
+window.addEventListener('resize', ()=>{ resizeCanvas(); createStars(); });
+resizeCanvas(); createStars(); drawStars();
+
+// SCROLL REVEAL
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{ if(e.isIntersecting){ setTimeout(()=>e.target.classList.add('visible'),i*80); } });
+}, {threshold:0.1});
+reveals.forEach(r=>observer.observe(r));
+
+// COUNTER ANIMATION
+function animateCounters(){
+  document.querySelectorAll('[data-target]').forEach(el=>{
+    const target=+el.getAttribute('data-target');
+    let cur=0;
+    const step=target/80;
+    const interval=setInterval(()=>{
+      cur+=step;
+      if(cur>=target){ cur=target; clearInterval(interval); }
+      el.textContent=(target>=100?Math.floor(cur):Math.floor(cur))+(el.closest('.stat-item')?.querySelector('.stat-label')?.textContent.includes('%')?'%':'+');
+    },20);
+  });
+}
+const statsObs = new IntersectionObserver(entries=>{
+  if(entries[0].isIntersecting){ animateCounters(); statsObs.disconnect(); }
+},{threshold:0.3});
+statsObs.observe(document.querySelector('.stats-bar'));
+
+// FORM SUBMIT
+function handleSubmit(){
+  const btn = document.querySelector('.form-submit');
+  btn.textContent='✓ Message Sent! We\'ll be in touch.';
+  btn.style.background='linear-gradient(135deg,#1a6b2a,#25a244)';
+  btn.style.color='#fff';
+  setTimeout(()=>{ btn.textContent='Send Inquiry ➤'; btn.style.background=''; btn.style.color=''; },4000);
+}
+
+// NAVBAR SCROLL
+window.addEventListener('scroll',()=>{
+  const nav=document.querySelector('nav');
+  if(window.scrollY>80){ nav.style.background='rgba(0,0,0,0.97)'; }
+  else { nav.style.background='linear-gradient(180deg,rgba(0,0,0,0.95) 0%,transparent 100%)'; }
+});
+</script>
+</body>
+</html>
